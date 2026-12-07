@@ -1,0 +1,12 @@
+# Stos technologiczny i uzasadnienie
+
+* *Backend: C# / .NET 8 (ASP.NET Core)*
+  * Uzasadnienie: Wysoka wydajność przy obsłudze wielu równoległych żądań (istotne przy telemetrii pojazdów), silne typowanie ułatwiające stosowanie wzorców projektowych oraz dojrzałe wsparcie dla testów jednostkowych (xUnit/NUnit) w ramach TDD.
+* *Baza danych: PostgreSQL z rozszerzeniem PostGIS*
+  * Uzasadnienie: Niezawodna relacyjna baza danych do przechowywania transakcji finansowych i historii przejazdów. Rozszerzenie PostGIS umożliwia natywne i błyskawiczne wykonywanie zapytań przestrzennych (sprawdzanie, czy współrzędne GPS pojazdu zawierają się w wielokącie strefy parkowania).
+* *Cache i stan sesji: Redis*
+  * Uzasadnienie: Przechowywanie w pamięci operacyjnej aktualnej pozycji pojazdów oraz liczników aktywnych przejazdów, co odciąża główną bazę danych.
+* *Komunikacja z pojazdami: Protokół MQTT (Broker Eclipse Mosquitto)*
+  * Uzasadnienie: Lekki protokół komunikacyjny zaprojektowany dla urządzeń IoT, zapewniający minimalne zużycie baterii i transferu danych przy przesyłaniu lokalizacji GPS oraz komend blokady zamka.
+* *Frontend mobilny: Flutter (Dart)*
+  * Uzasadnienie: Możliwość stworzenia jednej bazy kodu dla systemów Android oraz iOS przy zachowaniu płynnej obsługi map i skanera kodów QR.

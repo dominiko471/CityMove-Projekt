@@ -1,0 +1,36 @@
+@startuml
+left to right direction
+actor "Użytkownik" as User
+actor "Serwisant" as Tech
+actor "Administrator" as Admin
+actor "Moduł IoT Pojazdu" as IoT
+actor "Bramka Płatności" as Payment
+
+rectangle "System CityMove" {
+  usecase "Wyszukanie pojazdu na mapie" as UC1
+  usecase "Rezerwacja pojazdu" as UC2
+  usecase "Wypożyczenie pojazdu (skan QR)" as UC3
+  usecase "Zwrot pojazdu i rozliczenie" as UC4
+  usecase "Zgłoszenie usterki" as UC5
+  usecase "Doładowanie portfela" as UC6
+  usecase "Obsługa serwisowa i wymiana baterii" as UC7
+  usecase "Zarządzanie strefami i cennikami" as UC8
+  usecase "Przesyłanie telemetrii GPS" as UC9
+}
+
+User --> UC1
+User --> UC2
+User --> UC3
+User --> UC4
+User --> UC5
+User --> UC6
+
+UC3 --> IoT : wysyła komendę otwarcia
+UC4 --> IoT : wysyła komendę zamknięcia
+UC4 ..> Payment : <<include>> pobranie opłaty
+UC6 --> Payment
+
+Tech --> UC7
+Admin --> UC8
+IoT --> UC9
+@enduml
