@@ -1,0 +1,33 @@
+# Opis najważniejszych przypadków użycia
+
+## 1. Przypadek użycia: Wypożyczenie pojazdu (UC-03)
+* *Aktor główny:* Użytkownik
+* *Aktorzy wspierający:* Moduł IoT Pojazdu
+* *Warunki początkowe:* Użytkownik jest zalogowany w aplikacji mobilnej, ma zweryfikowane konto, saldo konta wynosi minimum 10 PLN, a pojazd ma status „Dostępny” oraz poziom baterii > 10%.
+* *Scenariusz główny:*
+  1. Użytkownik wybiera w aplikacji opcję „Skanuj kod QR”.
+  2. Użytkownik skanuje kod QR umieszczony na kierownicy wybranego pojazdu.
+  3. Aplikacja przesyła identyfikator pojazdu do systemu centralnego.
+  4. System weryfikuje dostępność pojazdu oraz saldo użytkownika.
+  5. System wysyła sygnał odblokowania zamka do Modułu IoT pojazdu.
+  6. Moduł IoT zwalnia blokadę mechaniczną i potwierdza gotowość do jazdy.
+  7. System zmienia status pojazdu na „W użyciu”, uruchamia stoper przejazdu i wyświetla ekran aktywnej jazdy w aplikacji użytkownika.
+* *Scenariusze alternatywne:*
+  * 4a. Niewystarczające środki na koncie: System odrzuca żądanie i przekierowuje użytkownika do ekranu doładowania portfela (UC-06).
+  * 4b. Pojazd ma zgłoszoną usterkę lub niską baterię: System wyświetla komunikat o niedostępności pojazdu i wskazuje najbliższy sprawny egzemplarz.
+
+## 2. Przypadek użycia: Zwrot pojazdu i rozliczenie (UC-04)
+* *Aktor główny:* Użytkownik
+* *Aktorzy wspierający:* Moduł IoT Pojazdu, Bramka Płatności
+* *Warunki początkowe:* Użytkownik posiada aktywny przejazd i zatrzymał pojazd.
+* *Scenariusz główny:*
+  1. Użytkownik klika przycisk „Zakończ przejazd” w aplikacji mobilnej.
+  2. System pobiera aktualne współrzędne GPS pojazdu i sprawdza, czy znajdują się one wewnątrz dozwolonej strefy parkowania.
+  3. System wysyła polecenie zamknięcia blokady do Modułu IoT pojazdu.
+  4. Moduł IoT potwierdza fizyczne zablokowanie pojazdu.
+  5. System zatrzymuje naliczanie czasu, oblicza należność (opłata startowa + stawka minutowa zależna od typu pojazdu).
+  6. System zleca obciążenie salda/karty użytkownika przez Bramkę Płatności.
+  7. Pojazd zmienia status na „Dostępny”, a użytkownik otrzymuje podsumowanie przejazdu.
+* *Scenariusze alternatywne:*
+  * 2a. Pojazd znajduje się w strefie zakazu parkowania: System blokuje możliwość zakończenia przejazdu i wyświetla ostrzeżenie z mapą najbliższej strefy.
+  * 2b. Pojazd znajduje się poza strefą darmową (w strefie buforowej): System informuje o naliczeniu opłaty dodatkowej; po potwierdzeniu przez użytkownika dolicza karę do rachunku.

@@ -1,0 +1,45 @@
+@startuml
+!theme plain
+skinparam componentStyle rectangle
+
+package "Warstwa Klienta" {
+  [Aplikacja Mobilna (iOS / Android)] as Mobile
+  [Panel Administracyjny i Serwisowy (Web)] as Web
+}
+
+package "Warstwa Komunikacji" {
+  [API Gateway (HTTPS / REST)] as Gateway
+  [Broker MQTT (Telemetria IoT)] as MQTT
+}
+
+package "Warstwa Logiki Biznesowej (Backend)" {
+  [Moduł Użytkowników i Płatności] as UserService
+  [Moduł Floty i Stref (GIS)] as FleetService
+  [Moduł Wypożyczeń i Rozliczeń] as RentalService
+}
+
+package "Warstwa Danych" {
+  database "PostgreSQL + PostGIS" as DB
+  database "Redis (Cache / Sesje)" as Redis
+}
+
+cloud "Systemy Zewnętrzne" {
+  [Bramka Płatności (Stripe/PayU)] as Stripe
+  [Flota Pojazdów (Moduły GPS/IoT)] as Vehicles
+}
+
+Mobile --> Gateway
+Web --> Gateway
+Vehicles <--> MQTT
+
+Gateway --> UserService
+Gateway --> FleetService
+Gateway --> RentalService
+MQTT <--> FleetService
+
+UserService --> DB
+FleetService --> DB
+RentalService --> DB
+RentalService --> Redis
+UserService --> Stripe
+@enduml
