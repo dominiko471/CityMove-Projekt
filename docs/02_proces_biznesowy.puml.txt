@@ -1,0 +1,64 @@
+@startuml
+title Proces wypożyczenia i zwrotu pojazdu (Diagram aktywności UML z podziałem na role)
+
+|Użytkownik|
+start
+:Uruchomienie aplikacji i wybór pojazdu na mapie;
+:Zeskanowanie kodu QR pojazdu;
+
+|System Backend|
+:Weryfikacja stanu konta i dostępności pojazdu;
+if (Konto aktywne, środki >= 10 PLN i pojazd sprawny?) then (Nie)
+  |Użytkownik|
+  :Wyświetlenie komunikatu o braku środków lub niedostępności;
+  stop
+else (Tak)
+  |Moduł IoT Pojazdu|
+  :Odblokowanie zamka i uruchomienie napędu;
+  
+  |System Backend|
+  :Rozpoczęcie naliczania czasu i opłaty;
+  
+  |Użytkownik|
+  :Realizacja przejazdu;
+  
+  if (Wystąpiła awaria w trakcie jazdy?) then (Tak - Sytuacja wyjątkowa)
+    :Zgłoszenie usterki w aplikacji;
+    |System Backend|
+    :Natychmiastowe zatrzymanie naliczania opłat;
+    :Zmiana statusu pojazdu na "W serwisie";
+    |Serwisant|
+    :Otrzymanie powiadomienia o awarii i lokalizacji GPS;
+    stop
+  else (Nie)
+    |Użytkownik|
+    :Zaparkowanie pojazdu i kliknięcie "Zakończ przejazd";
+    
+    |System Backend|
+    :Weryfikacja pozycji GPS względem dozwolonych stref;
+    if (Pojazd w strefie parkowania?) then (Nie - Sytuacja wyjątkowa)
+      :Naliczenie dodatkowej opłaty karnej (50 PLN);
+    else (Tak)
+      :Standardowe rozliczenie przejazdu;
+    endif
+    
+    |Moduł IoT Pojazdu|
+    :Zablokowanie zamka pojazdu;
+    
+    |Bramka Płatności|
+    :Pobranie należności z portfela/karty użytkownika;
+    
+    |Użytkownik|
+    :Otrzymanie podsumowania przejazdu i paragonu;
+    stop
+  endif
+endif
+
+legend right
+  |= Element |= Opis |
+  | Prostokąt zaokrąglony | Czynność / Akcja w procesie |
+  | Romb | Bramka decyzyjna (warunek logiczny) |
+  | Pionowe pasy (Swimlanes) | Aktorzy odpowiedzialni za dany krok |
+  | Sytuacja wyjątkowa | Awaria pojazdu lub parkowanie poza strefą |
+endlegend
+@enduml
