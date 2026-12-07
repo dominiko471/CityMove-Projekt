@@ -1,0 +1,54 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+enum VehicleType {
+  StandardBike
+  ElectricBike
+  Scooter
+}
+
+class RideDetails {
+  + VehicleType : VehicleType
+  + DurationMinutes : int
+  + ParkedOutsideZone : bool
+  + RideDetails(vehicleType: VehicleType, durationMinutes: int, parkedOutsideZone: bool)
+}
+
+interface IPricingStrategy {
+  + CalculateCost(rideDetails: RideDetails) : decimal
+}
+
+class StandardBikePricingStrategy {
+  - FreeMinutes : int = 20
+  - RatePerMinute : decimal = 0.15
+  + CalculateCost(rideDetails: RideDetails) : decimal
+}
+
+class ElectricBikePricingStrategy {
+  - UnlockFee : decimal = 2.50
+  - RatePerMinute : decimal = 0.45
+  + CalculateCost(rideDetails: RideDetails) : decimal
+}
+
+class ScooterPricingStrategy {
+  - UnlockFee : decimal = 3.00
+  - RatePerMinute : decimal = 0.60
+  - OutOfZonePenalty : decimal = 50.00
+  + CalculateCost(rideDetails: RideDetails) : decimal
+}
+
+class RentalCostCalculator {
+  - _pricingStrategy : IPricingStrategy
+  + RentalCostCalculator(pricingStrategy: IPricingStrategy)
+  + SetStrategy(pricingStrategy: IPricingStrategy) : void
+  + CalculateFinalCost(rideDetails: RideDetails) : decimal
+}
+
+IPricingStrategy <|.. StandardBikePricingStrategy
+IPricingStrategy <|.. ElectricBikePricingStrategy
+IPricingStrategy <|.. ScooterPricingStrategy
+
+RentalCostCalculator o--> IPricingStrategy : uses
+RentalCostCalculator ..> RideDetails : calculates for
+IPricingStrategy ..> RideDetails : reads
+@enduml

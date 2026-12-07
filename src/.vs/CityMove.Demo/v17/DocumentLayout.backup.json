@@ -1,0 +1,37 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\macie\\Documents\\GitHub\\CityMove-Projekt\\src\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{9F4FE7D1-AA23-0598-2583-8345A6DA354E}|CityMove.Demo.csproj|c:\\users\\macie\\documents\\github\\citymove-projekt\\src\\citymove.demo.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{9F4FE7D1-AA23-0598-2583-8345A6DA354E}|CityMove.Demo.csproj|solutionrelative:citymove.demo.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "CityMove.Demo",
+              "DocumentMoniker": "C:\\Users\\macie\\Documents\\GitHub\\CityMove-Projekt\\src\\CityMove.Demo.csproj",
+              "RelativeDocumentMoniker": "CityMove.Demo.csproj",
+              "ToolTip": "C:\\Users\\macie\\Documents\\GitHub\\CityMove-Projekt\\src\\CityMove.Demo.csproj",
+              "RelativeToolTip": "CityMove.Demo.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-12-07T22:19:05.41Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

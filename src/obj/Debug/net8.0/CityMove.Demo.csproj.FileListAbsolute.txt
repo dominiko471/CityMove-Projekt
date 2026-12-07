@@ -1,0 +1,15 @@
+C:\Users\macie\Documents\GitHub\CityMove-Projekt\src\bin\Debug\net8.0\CityMove.Demo.exe
+C:\Users\macie\Documents\GitHub\CityMove-Projekt\src\bin\Debug\net8.0\CityMove.Demo.deps.json
+C:\Users\macie\Documents\GitHub\CityMove-Projekt\src\bin\Debug\net8.0\CityMove.Demo.runtimeconfig.json
+C:\Users\macie\Documents\GitHub\CityMove-Projekt\src\bin\Debug\net8.0\CityMove.Demo.dll
+C:\Users\macie\Documents\GitHub\CityMove-Projekt\src\bin\Debug\net8.0\CityMove.Demo.pdb
+C:\Users\macie\Documents\GitHub\CityMove-Projekt\src\obj\Debug\net8.0\CityMove.Demo.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\macie\Documents\GitHub\CityMove-Projekt\src\obj\Debug\net8.0\CityMove.Demo.AssemblyInfoInputs.cache
+C:\Users\macie\Documents\GitHub\CityMove-Projekt\src\obj\Debug\net8.0\CityMove.Demo.AssemblyInfo.cs
+C:\Users\macie\Documents\GitHub\CityMove-Projekt\src\obj\Debug\net8.0\CityMove.Demo.csproj.CoreCompileInputs.cache
+C:\Users\macie\Documents\GitHub\CityMove-Projekt\src\obj\Debug\net8.0\CityMove.Demo.sourcelink.json
+C:\Users\macie\Documents\GitHub\CityMove-Projekt\src\obj\Debug\net8.0\CityMove.Demo.dll
+C:\Users\macie\Documents\GitHub\CityMove-Projekt\src\obj\Debug\net8.0\refint\CityMove.Demo.dll
+C:\Users\macie\Documents\GitHub\CityMove-Projekt\src\obj\Debug\net8.0\CityMove.Demo.pdb
+C:\Users\macie\Documents\GitHub\CityMove-Projekt\src\obj\Debug\net8.0\CityMove.Demo.genruntimeconfig.cache
+C:\Users\macie\Documents\GitHub\CityMove-Projekt\src\obj\Debug\net8.0\ref\CityMove.Demo.dll
